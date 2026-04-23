@@ -111,7 +111,7 @@ export function ShipmentDashboard() {
 
   const columns: ColumnsType<ShipmentResponse> = [
     {
-      title: "Kênh vận chuyển",
+      title: "KÃªnh váº­n chuyá»ƒn",
       dataIndex: "shipmentType",
       key: "shipmentType",
       render: (_, shipment) => (
@@ -124,18 +124,18 @@ export function ShipmentDashboard() {
       ),
     },
     {
-      title: "Mã vận đơn",
+      title: "MÃ£ váº­n Ä‘Æ¡n",
       dataIndex: "trackingCode",
       key: "trackingCode",
       render: (value: string) => <Typography.Text strong>{value}</Typography.Text>,
     },
     {
-      title: "Người gửi",
+      title: "NgÆ°á»i gá»­i",
       dataIndex: "senderName",
       key: "senderName",
     },
     {
-      title: "Thông số",
+      title: "ThÃ´ng sá»‘",
       key: "metrics",
       render: (_, shipment) => (
         <Space direction="vertical" size={1}>
@@ -149,26 +149,26 @@ export function ShipmentDashboard() {
       ),
     },
     {
-      title: "Chi phí",
+      title: "Chi phÃ­",
       dataIndex: "calculatedFee",
       key: "calculatedFee",
       align: "right",
       render: (value: number) => <Typography.Text strong>{currencyFormatter.format(value)}</Typography.Text>,
     },
     {
-      title: "Thao tác",
+      title: "Thao tÃ¡c",
       key: "actions",
       align: "right",
       render: (_, shipment) => (
         <Space>
           <Button icon={<EditOutlined />} onClick={() => openEditDrawer(shipment)}>
-            Sửa
+            Sá»­a
           </Button>
           <Popconfirm
-            title="Xóa vận đơn?"
-            description={`Thao tác này sẽ xóa ${shipment.trackingCode}.`}
-            okText="Xóa"
-            cancelText="Hủy"
+            title="XÃ³a váº­n Ä‘Æ¡n?"
+            description={`Thao tÃ¡c nÃ y sáº½ xÃ³a ${shipment.trackingCode}.`}
+            okText="XÃ³a"
+            cancelText="Há»§y"
             onConfirm={() => handleDelete(shipment.id)}
           >
             <Button danger icon={<DeleteOutlined />} />
@@ -207,7 +207,7 @@ export function ShipmentDashboard() {
   async function handleDelete(id: number) {
     try {
       await deleteShipment(id);
-      messageApi.success("Đã xóa vận đơn.");
+      messageApi.success("ÄÃ£ xÃ³a váº­n Ä‘Æ¡n.");
       await refreshShipments();
     } catch (error) {
       messageApi.error(getErrorMessage(error));
@@ -222,10 +222,10 @@ export function ShipmentDashboard() {
 
       if (editingShipment) {
         await updateShipment(editingShipment.id, payload);
-        messageApi.success("Đã cập nhật vận đơn.");
+        messageApi.success("ÄÃ£ cáº­p nháº­t váº­n Ä‘Æ¡n.");
       } else {
         await createShipment(payload);
-        messageApi.success("Đã tạo vận đơn.");
+        messageApi.success("ÄÃ£ táº¡o váº­n Ä‘Æ¡n.");
       }
 
       setDrawerOpen(false);
@@ -251,17 +251,17 @@ export function ShipmentDashboard() {
             <Row gutter={[24, 24]} align="middle">
               <Col xs={24} lg={14}>
                 <Space direction="vertical" size={12}>
-                  <span className="section-label">Husky Logistics Control Room</span>
+                  <span className="section-label">Chiwawa Logistics Control Room</span>
                   <Typography.Title
                     level={1}
                     className="hero-title"
                     style={{ margin: 0, fontSize: "clamp(2.2rem, 5vw, 4.5rem)" }}
                   >
-                    Tính phí vận tải đa phương thức bằng Strategy Pattern.
+                    TÃ­nh phÃ­ váº­n táº£i Ä‘a phÆ°Æ¡ng thá»©c báº±ng Strategy Pattern.
                   </Typography.Title>
                   <Typography.Paragraph className="subtle-text" style={{ fontSize: 16, marginBottom: 0 }}>
-                    Backend tách chiến lược tính phí theo loại vận đơn, frontend chỉ hiển thị và thao tác CRUD
-                    dựa trên contract thống nhất từ API.
+                    Backend tÃ¡ch chiáº¿n lÆ°á»£c tÃ­nh phÃ­ theo loáº¡i váº­n Ä‘Æ¡n, frontend chá»‰ hiá»ƒn thá»‹ vÃ  thao tÃ¡c CRUD
+                    dá»±a trÃªn contract thá»‘ng nháº¥t tá»« API.
                   </Typography.Paragraph>
                 </Space>
               </Col>
@@ -276,7 +276,7 @@ export function ShipmentDashboard() {
                   >
                     <Space direction="vertical" size={4}>
                       <Typography.Text style={{ color: "rgba(255,255,255,0.78)" }}>
-                        Tổng chi phí đang quản lý
+                        Tá»•ng chi phÃ­ Ä‘ang quáº£n lÃ½
                       </Typography.Text>
                       <div className="metric-value">{currencyFormatter.format(metrics.totalFee)}</div>
                     </Space>
@@ -304,10 +304,10 @@ export function ShipmentDashboard() {
                 <Col xs={24} md={12}>
                   <Space direction="vertical" size={2}>
                     <Typography.Title level={3} style={{ margin: 0 }}>
-                      Danh sách vận đơn
+                      Danh sÃ¡ch váº­n Ä‘Æ¡n
                     </Typography.Title>
                     <Typography.Text type="secondary">
-                      Server đã phân loại màu và icon theo từng loại hình vận chuyển.
+                      Server Ä‘Ã£ phÃ¢n loáº¡i mÃ u vÃ  icon theo tá»«ng loáº¡i hÃ¬nh váº­n chuyá»ƒn.
                     </Typography.Text>
                   </Space>
                 </Col>
@@ -316,16 +316,16 @@ export function ShipmentDashboard() {
                     <Input
                       allowClear
                       prefix={<SearchOutlined />}
-                      placeholder="Tìm theo mã, người gửi hoặc mô tả"
+                      placeholder="TÃ¬m theo mÃ£, ngÆ°á»i gá»­i hoáº·c mÃ´ táº£"
                       style={{ width: 300, maxWidth: "100%" }}
                       value={search}
                       onChange={(event) => setSearch(event.target.value)}
                     />
                     <Button icon={<ReloadOutlined />} onClick={() => void refreshShipments()}>
-                      Làm mới
+                      LÃ m má»›i
                     </Button>
                     <Button type="primary" icon={<PlusOutlined />} onClick={openCreateDrawer}>
-                      Thêm vận đơn
+                      ThÃªm váº­n Ä‘Æ¡n
                     </Button>
                   </Space>
                 </Col>
@@ -345,13 +345,13 @@ export function ShipmentDashboard() {
 
         <Drawer
           destroyOnHidden
-          title={editingShipment ? "Cập nhật vận đơn" : "Tạo vận đơn mới"}
+          title={editingShipment ? "Cáº­p nháº­t váº­n Ä‘Æ¡n" : "Táº¡o váº­n Ä‘Æ¡n má»›i"}
           open={drawerOpen}
           width={520}
           onClose={() => setDrawerOpen(false)}
           extra={
             <Button type="primary" loading={submitting} icon={<SendOutlined />} onClick={() => form.submit()}>
-              {editingShipment ? "Lưu thay đổi" : "Tạo vận đơn"}
+              {editingShipment ? "LÆ°u thay Ä‘á»•i" : "Táº¡o váº­n Ä‘Æ¡n"}
             </Button>
           }
         >
@@ -361,7 +361,7 @@ export function ShipmentDashboard() {
             initialValues={defaultRoadValues}
             onFinish={(values) => void handleSubmit(values)}
           >
-            <Form.Item<ShipmentFormValues> name="shipmentType" label="Loại vận đơn" rules={[{ required: true }]}>
+            <Form.Item<ShipmentFormValues> name="shipmentType" label="Loáº¡i váº­n Ä‘Æ¡n" rules={[{ required: true }]}>
               <Select
                 options={shipmentTypeOptions}
                 onChange={(value: ShipmentType) =>
@@ -376,12 +376,12 @@ export function ShipmentDashboard() {
 
             <Row gutter={12}>
               <Col span={12}>
-                <Form.Item name="trackingCode" label="Mã vận đơn" rules={[{ required: true, whitespace: true }]}>
+                <Form.Item name="trackingCode" label="MÃ£ váº­n Ä‘Æ¡n" rules={[{ required: true, whitespace: true }]}>
                   <Input placeholder="ROAD-001" />
                 </Form.Item>
               </Col>
               <Col span={12}>
-                <Form.Item name="senderName" label="Người gửi" rules={[{ required: true, whitespace: true }]}>
+                <Form.Item name="senderName" label="NgÆ°á»i gá»­i" rules={[{ required: true, whitespace: true }]}>
                   <Input placeholder="Nguyen Van A" />
                 </Form.Item>
               </Col>
@@ -389,12 +389,12 @@ export function ShipmentDashboard() {
 
             <Row gutter={12}>
               <Col span={12}>
-                <Form.Item name="weightKg" label="Trọng lượng (kg)" rules={[{ required: true }]}>
+                <Form.Item name="weightKg" label="Trá»ng lÆ°á»£ng (kg)" rules={[{ required: true }]}>
                   <InputNumber min={0.1} style={{ width: "100%" }} />
                 </Form.Item>
               </Col>
               <Col span={12}>
-                <Form.Item name="distanceKm" label="Khoảng cách (km)" rules={[{ required: true }]}>
+                <Form.Item name="distanceKm" label="Khoáº£ng cÃ¡ch (km)" rules={[{ required: true }]}>
                   <InputNumber min={1} style={{ width: "100%" }} />
                 </Form.Item>
               </Col>
@@ -402,12 +402,12 @@ export function ShipmentDashboard() {
 
             <Row gutter={12}>
               <Col span={8}>
-                <Form.Item name="lengthCm" label="Dài (cm)" rules={[{ required: true }]}>
+                <Form.Item name="lengthCm" label="DÃ i (cm)" rules={[{ required: true }]}>
                   <InputNumber min={1} style={{ width: "100%" }} />
                 </Form.Item>
               </Col>
               <Col span={8}>
-                <Form.Item name="widthCm" label="Rộng (cm)" rules={[{ required: true }]}>
+                <Form.Item name="widthCm" label="Rá»™ng (cm)" rules={[{ required: true }]}>
                   <InputNumber min={1} style={{ width: "100%" }} />
                 </Form.Item>
               </Col>
@@ -421,16 +421,16 @@ export function ShipmentDashboard() {
             {shipmentType === "Road" ? (
               <Row gutter={12}>
                 <Col span={12}>
-                  <Form.Item name="tollFee" label="Phí cầu đường (VND)" rules={[{ required: true }]}>
+                  <Form.Item name="tollFee" label="PhÃ­ cáº§u Ä‘Æ°á»ng (VND)" rules={[{ required: true }]}>
                     <InputNumber min={0} style={{ width: "100%" }} />
                   </Form.Item>
                 </Col>
                 <Col span={12}>
-                  <Form.Item name="isExpress" label="Giao hỏa tốc" rules={[{ required: true }]}>
+                  <Form.Item name="isExpress" label="Giao há»a tá»‘c" rules={[{ required: true }]}>
                     <Select
                       options={[
-                        { label: "Không", value: false },
-                        { label: "Có", value: true },
+                        { label: "KhÃ´ng", value: false },
+                        { label: "CÃ³", value: true },
                       ]}
                     />
                   </Form.Item>
@@ -439,16 +439,16 @@ export function ShipmentDashboard() {
             ) : (
               <Row gutter={12}>
                 <Col span={12}>
-                  <Form.Item name="securitySurcharge" label="Phụ phí an ninh (VND)" rules={[{ required: true }]}>
+                  <Form.Item name="securitySurcharge" label="Phá»¥ phÃ­ an ninh (VND)" rules={[{ required: true }]}>
                     <InputNumber min={0} style={{ width: "100%" }} />
                   </Form.Item>
                 </Col>
                 <Col span={12}>
-                  <Form.Item name="isDangerousGoods" label="Hàng nguy hiểm" rules={[{ required: true }]}>
+                  <Form.Item name="isDangerousGoods" label="HÃ ng nguy hiá»ƒm" rules={[{ required: true }]}>
                     <Select
                       options={[
-                        { label: "Không", value: false },
-                        { label: "Có", value: true },
+                        { label: "KhÃ´ng", value: false },
+                        { label: "CÃ³", value: true },
                       ]}
                     />
                   </Form.Item>
@@ -508,5 +508,5 @@ function getErrorMessage(error: unknown) {
     return error.message;
   }
 
-  return "Không thể hoàn thành thao tác với API.";
+  return "KhÃ´ng thá»ƒ hoÃ n thÃ nh thao tÃ¡c vá»›i API.";
 }

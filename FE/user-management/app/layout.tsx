@@ -4,7 +4,7 @@ import "antd/dist/reset.css";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Husky Logistics",
+  title: "Chiwawa Logistics",
   description: "Multi-modal shipping fee orchestration dashboard",
 };
 
